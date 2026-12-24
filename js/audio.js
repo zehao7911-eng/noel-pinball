@@ -1,9 +1,19 @@
-// Tactile Mechanical Pinball Solenoid + Holiday Sleigh-Bell & Toybox Audio Engine
-// Pure real-time arcade foley (zero rhythm-game beat track!)
+// Tactile Mechanical Pinball Solenoid + Escalating Holiday Arcade Audio Engine
+// Pure real-time physical pinball foley (zero rhythm-game beat track!)
 
 function midiToFreq(m) {
   return 440 * Math.pow(2, (m - 69) / 12);
 }
+
+function ctxFilter(ctx, type, freq, q) {
+  const f = ctx.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  return f;
+}
+
+const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19];
 
 export class PinballAudio {
   constructor() {
@@ -33,10 +43,10 @@ export class PinballAudio {
       comp.ratio.value = 3.5;
 
       this.sfxBus = this.ctx.createGain();
-      this.sfxBus.gain.value = 0.95;
+      this.sfxBus.gain.value = 0.96;
 
       this.ambBus = this.ctx.createGain();
-      this.ambBus.gain.value = 0.24;
+      this.ambBus.gain.value = 0.22;
 
       this.sfxBus.connect(comp);
       this.ambBus.connect(comp);
@@ -70,15 +80,14 @@ export class PinballAudio {
     if (active) this.ensureContext();
   }
 
-  // Soft nostalgic holiday music-box trickle in background (strictly cozy ambience)
   updateAmbience(dt) {
     if (!this.ambActive || !this.ctx || this.muted) return;
     this.ambTimer -= dt;
     if (this.ambTimer <= 0) {
-      this.ambTimer = 0.52 + Math.random() * 0.24;
+      this.ambTimer = 0.56 + Math.random() * 0.26;
       const notes = [72, 76, 79, 81, 79, 76, 74, 72, 69, 74, 77, 81, 79, 76, 72, 74];
       const m = notes[this.ambStep++ % notes.length];
-      this._playChime(this.ctx.currentTime, midiToFreq(m), 0.72, 0.12, this.ambBus);
+      this._playChime(this.ctx.currentTime, midiToFreq(m), 0.72, 0.11, this.ambBus);
     }
   }
 
@@ -94,7 +103,7 @@ export class PinballAudio {
     over.type = 'triangle';
     osc.frequency.setValueAtTime(freq, time);
     over.frequency.setValueAtTime(freq * 2.0, time);
-    og.gain.value = 0.22;
+    og.gain.value = 0.24;
 
     g.gain.setValueAtTime(0.0001, time);
     g.gain.linearRampToValueAtTime(vol, time + 0.006);
@@ -116,10 +125,7 @@ export class PinballAudio {
     const ctx = this.ctx;
     const src = ctx.createBufferSource();
     src.buffer = this.noiseBuf;
-    const bp = ctx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 8200;
-    bp.Q.value = 3.6;
+    const bp = ctxFilter(ctx, 'bandpass', 8200, 3.6);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, time);
     g.gain.linearRampToValueAtTime(vol, time + 0.004);
@@ -138,8 +144,8 @@ export class PinballAudio {
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(220, t);
-    osc.frequency.exponentialRampToValueAtTime(72, t + 0.055);
+    osc.frequency.setValueAtTime(225, t);
+    osc.frequency.exponentialRampToValueAtTime(70, t + 0.055);
     g.gain.setValueAtTime(0.32, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.068);
     osc.connect(g);
@@ -149,10 +155,7 @@ export class PinballAudio {
 
     const src = this.ctx.createBufferSource();
     src.buffer = this.noiseBuf;
-    const bp = this.ctx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 2100;
-    bp.Q.value = 1.5;
+    const bp = ctxFilter(this.ctx, 'bandpass', 2200, 1.5);
     const ng = this.ctx.createGain();
     ng.gain.setValueAtTime(0.18, t);
     ng.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
@@ -163,7 +166,23 @@ export class PinballAudio {
     src.stop(t + 0.04);
   }
 
-  // Brass Coil Spring Plunger Launch!
+  // Wooden Cabinet Table Nudge Thump!
+  playNudge() {
+    this.ensureContext();
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(145, t);
+    osc.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+    g.gain.setValueAtTime(0.38, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+    osc.connect(g);
+    g.connect(this.sfxBus);
+    osc.start(t);
+    osc.stop(t + 0.12);
+  }
+
   playPlungerLaunch(power = 0.85) {
     this.ensureContext();
     const t = this.ctx.currentTime;
@@ -172,10 +191,8 @@ export class PinballAudio {
     const g = this.ctx.createGain();
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(140, t);
-    osc.frequency.exponentialRampToValueAtTime(340 + p * 220, t + 0.12);
-    const lp = this.ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 1200;
+    osc.frequency.exponentialRampToValueAtTime(360 + p * 220, t + 0.12);
+    const lp = ctxFilter(this.ctx, 'lowpass', 1200, 0.8);
     g.gain.setValueAtTime(0.24, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
     osc.connect(lp);
@@ -186,28 +203,42 @@ export class PinballAudio {
     this._playSleighShimmer(t + 0.03, 0.18);
   }
 
-  // Antique Brass Jingle-Bell Pop Bumper Ring!
+  // Combo-Ascending Antique Brass Jingle-Bell Pop Bumper!
   playBellBumper(combo = 1) {
     this.ensureContext();
     const t = this.ctx.currentTime;
-    const lift = Math.min(12, Math.max(0, combo));
-    const baseMidi = 72 + (lift % 12);
+    const semi = MAJOR_SCALE[Math.max(0, combo) % MAJOR_SCALE.length];
+    const baseMidi = 69 + semi;
     this._playChime(t, midiToFreq(baseMidi), 0.34, 0.24);
     this._playChime(t + 0.02, midiToFreq(baseMidi + 7), 0.28, 0.16);
     this._playSleighShimmer(t, 0.24);
   }
 
-  // Centerpiece Illuminated Crystal Snowglobe Bumper Hit!
-  playSnowglobeHit() {
+  // Top J-O-Y Rollover Star Lane Chime!
+  playRollover(laneIdx = 0, allLit = false) {
     this.ensureContext();
     const t = this.ctx.currentTime;
+    if (allLit) {
+      [72, 76, 79, 84, 88].forEach((m, i) => {
+        this._playChime(t + i * 0.036, midiToFreq(m), 0.50, 0.22);
+      });
+      this._playSleighShimmer(t + 0.04, 0.28);
+    } else {
+      const notes = [74, 77, 81];
+      this._playChime(t, midiToFreq(notes[laneIdx % 3]), 0.26, 0.20);
+    }
+  }
+
+  playSnowglobeHit(combo = 1) {
+    this.ensureContext();
+    const t = this.ctx.currentTime;
+    const lift = Math.min(7, Math.floor(combo / 3));
     [76, 80, 83, 88].forEach((m, i) => {
-      this._playChime(t + i * 0.028, midiToFreq(m), 0.44, 0.18);
+      this._playChime(t + i * 0.026, midiToFreq(m + lift), 0.44, 0.18);
     });
     this._playSleighShimmer(t + 0.02, 0.22);
   }
 
-  // Gingerbread Drop Target Snap (+ Multiball Fanfare when all 3 fall!)
   playCookieDrop(droppedCount = 1, allDown = false) {
     this.ensureContext();
     const t = this.ctx.currentTime;
@@ -225,7 +256,7 @@ export class PinballAudio {
 
     if (allDown) {
       [65, 69, 72, 77, 81, 84].forEach((m, i) => {
-        this._playChime(t + 0.03 + i * 0.042, midiToFreq(m), 0.52, 0.20);
+        this._playChime(t + 0.03 + i * 0.042, midiToFreq(m), 0.54, 0.21);
       });
       this._playSleighShimmer(t + 0.06, 0.28);
     } else {
@@ -233,24 +264,22 @@ export class PinballAudio {
     }
   }
 
-  // Peppermint Candy-Cane Spinner Mechanical Click
   playSpinnerTick() {
     this.ensureContext();
     const now = performance.now();
-    if (now - this.lastSpinnerTs < 55) return;
+    if (now - this.lastSpinnerTs < 50) return;
     this.lastSpinnerTs = now;
     const t = this.ctx.currentTime;
-    this._playChime(t, midiToFreq(84 + Math.floor(Math.random() * 5)), 0.09, 0.13);
+    this._playChime(t, midiToFreq(84 + Math.floor(Math.random() * 5)), 0.09, 0.14);
   }
 
-  // Glowing Stone Chimney Kickout Whoosh + Fanfare!
   playChimneyKickout() {
     this.ensureContext();
     const t = this.ctx.currentTime;
     const src = this.ctx.createBufferSource();
     src.buffer = this.noiseBuf;
     const bp = ctxFilter(this.ctx, 'bandpass', 620, 1.1);
-    bp.frequency.exponentialRampToValueAtTime(1900, t + 0.24);
+    bp.frequency.exponentialRampToValueAtTime(2000, t + 0.24);
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0.24, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
@@ -266,17 +295,41 @@ export class PinballAudio {
     this._playSleighShimmer(t + 0.08, 0.26);
   }
 
-  // Smashing a 3D Mystery Gift Crate on the Playfield!
   playGiftSmash() {
     this.ensureContext();
     const t = this.ctx.currentTime;
     [72, 76, 79, 84, 88].forEach((m, i) => {
-      this._playChime(t + i * 0.032, midiToFreq(m), 0.46, 0.21);
+      this._playChime(t + i * 0.032, midiToFreq(m), 0.48, 0.22);
     });
-    this._playSleighShimmer(t + 0.04, 0.28);
+    this._playSleighShimmer(t + 0.04, 0.30);
   }
 
-  // Slingshot / Rubber Rail Bounce
+  // Cracking the Giant Golden Jackpot Present Boss Target!
+  playJackpotHit(hitsDone = 1, cracked = false) {
+    this.ensureContext();
+    const t = this.ctx.currentTime;
+    if (cracked) {
+      [60, 64, 67, 72, 76, 79, 84, 88, 91].forEach((m, i) => {
+        this._playChime(t + i * 0.035, midiToFreq(m), 0.85, 0.22);
+      });
+      this._playSleighShimmer(t + 0.05, 0.34);
+      this._playSleighShimmer(t + 0.25, 0.30);
+    } else {
+      const m = 72 + hitsDone * 4;
+      this._playChime(t, midiToFreq(m), 0.34, 0.24);
+      this._playChime(t + 0.03, midiToFreq(m + 7), 0.30, 0.20);
+      this._playSleighShimmer(t, 0.24);
+    }
+  }
+
+  playSleighFlyby() {
+    this.ensureContext();
+    const t = this.ctx.currentTime;
+    for (let i = 0; i < 4; i++) {
+      this._playSleighShimmer(t + i * 0.09, 0.16);
+    }
+  }
+
   playRubberBounce(speed = 6) {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
@@ -317,12 +370,4 @@ export class PinballAudio {
       });
     }
   }
-}
-
-function ctxFilter(ctx, type, freq, q) {
-  const f = ctx.createBiquadFilter();
-  f.type = type;
-  f.frequency.value = freq;
-  f.Q.value = q;
-  return f;
 }
