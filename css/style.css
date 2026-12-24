@@ -33,7 +33,6 @@ body {
   justify-content: center;
 }
 
-/* Native 9:16 Mobile Portrait Stage */
 #portrait-stage {
   position: relative;
   width: min(100vw, 460px);
@@ -53,12 +52,17 @@ body {
   }
 }
 
-#game-canvas {
+#game-canvas, #fx-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+#fx-canvas {
+  pointer-events: none;
+  z-index: 6;
 }
 
 .hidden {
@@ -124,13 +128,13 @@ body.state-reveal #hud-timer {
 .hud-subrow {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .hud-chip {
   font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   padding: 2px 7px;
   border-radius: 999px;
   background: rgba(20, 44, 30, 0.90);
@@ -142,6 +146,12 @@ body.state-reveal #hud-timer {
   background: rgba(164, 24, 38, 0.92);
   border-color: var(--gold);
   color: #fff4d8;
+}
+
+.combo-chip {
+  background: rgba(182, 108, 18, 0.94);
+  border-color: #ffe694;
+  color: #fff8df;
 }
 
 .timer-pill {
@@ -207,17 +217,20 @@ body.state-reveal #hud-timer {
   top: 66px;
   left: 50%;
   transform: translateX(-50%);
+  max-width: 94%;
   z-index: 11;
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
   pointer-events: none;
 }
 
 .pw-badge {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
-  letter-spacing: 0.08em;
-  padding: 4px 10px;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
   border-radius: 999px;
   background: rgba(24, 12, 10, 0.92);
   border: 1.5px solid var(--gold);
@@ -231,7 +244,13 @@ body.state-reveal #hud-timer {
   background: rgba(16, 40, 62, 0.92);
 }
 
-/* ---- FLOATING EVENT TOASTS ---- */
+.pw-badge.ember {
+  border-color: #ff9c48;
+  color: #ffe8c8;
+  background: rgba(88, 26, 12, 0.92);
+}
+
+/* ---- MAJOR EVENT BANNER TOAST ---- */
 #toast-layer {
   position: absolute;
   inset: 0;
@@ -243,10 +262,10 @@ body.state-reveal #hud-timer {
 .pop-toast {
   position: absolute;
   left: 50%;
-  top: 38%;
+  top: 34%;
   transform: translate(-50%, 0);
   max-width: 90%;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 900;
@@ -259,7 +278,7 @@ body.state-reveal #hud-timer {
   background: rgba(24, 11, 8, 0.94);
   border: 1.5px solid rgba(255, 220, 122, 0.85);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
-  animation: toastRise 0.95s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+  animation: toastRise 1.05s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
 }
 
 .pop-toast.frost {
@@ -270,8 +289,8 @@ body.state-reveal #hud-timer {
 
 @keyframes toastRise {
   0%   { opacity: 0; transform: translate(-50%, 14px) scale(0.86); }
-  18%  { opacity: 1; transform: translate(-50%, -6px) scale(1.04); }
-  100% { opacity: 0; transform: translate(-50%, -70px) scale(0.96); }
+  16%  { opacity: 1; transform: translate(-50%, -6px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -74px) scale(0.96); }
 }
 
 /* ---- TACTILE PLUNGER LAUNCH BUTTON ---- */
@@ -298,38 +317,62 @@ body.state-reveal #hud-timer {
   to { transform: scale(1.05); }
 }
 
-/* ---- SUBTLE BOTTOM FLIPPER TOUCH PILLS ---- */
+/* ---- BOTTOM DIRECT FLIPPER INDICATORS + OPTIONAL NUDGE ---- */
 #flipper-hints {
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 10px;
+  right: 10px;
   bottom: max(10px, env(safe-area-inset-bottom));
-  z-index: 10;
+  z-index: 11;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   pointer-events: none;
 }
 
 .flip-pill {
   flex: 1;
   text-align: center;
-  padding: 8px 6px;
+  padding: 8px 4px;
   border-radius: 12px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.09em;
-  color: rgba(248, 224, 172, 0.78);
-  background: rgba(24, 12, 10, 0.66);
+  letter-spacing: 0.08em;
+  color: rgba(248, 224, 172, 0.80);
+  background: rgba(24, 12, 10, 0.68);
   border: 1px solid rgba(240, 201, 110, 0.30);
   transition: transform 0.06s ease, background 0.06s ease, border-color 0.06s ease;
 }
 
 .flip-pill.active {
-  background: rgba(184, 29, 44, 0.90);
+  background: rgba(184, 29, 44, 0.92);
   border-color: #ffe394;
   color: #fff8e6;
   transform: scale(0.97);
+}
+
+.nudge-btn {
+  pointer-events: auto;
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(240, 201, 110, 0.56);
+  background: rgba(54, 24, 16, 0.90);
+  color: #ffe294;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nudge-btn:active {
+  transform: scale(0.93);
+}
+
+.nudge-btn.cooling {
+  opacity: 0.42;
+  border-color: rgba(240, 201, 110, 0.22);
 }
 
 /* ---- READY OVERLAY ---- */
@@ -432,13 +475,14 @@ body.state-reveal #hud-timer {
 }
 
 .rank-badge {
-  width: 46px;
+  min-width: 48px;
   height: 46px;
+  padding: 0 8px;
   border-radius: 12px;
   background: linear-gradient(180deg, #f3ce72, #b87e22);
   color: #291206;
   font-family: Georgia, serif;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 900;
   display: flex;
   align-items: center;
