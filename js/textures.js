@@ -15,7 +15,7 @@ function createRng(seed = 1225) {
   };
 }
 
-// 1. Bespoke 1920s Heirloom Painted Wooden Christmas Pinball Playfield (1024 x 1600)!
+// 1. Museum-Grade 1920s Heirloom Painted Wooden Christmas Pinball Playfield (1024 x 1600)
 function createPlayfieldTexture() {
   const w = 1024;
   const h = 1600;
@@ -23,68 +23,107 @@ function createPlayfieldTexture() {
   const ctx = c.getContext('2d');
   const rng = createRng(2512);
 
-  // Deep varnished emerald-evergreen & warm mahogany lacquered playfield base
-  const bg = ctx.createRadialGradient(w * 0.46, h * 0.42, 60, w * 0.48, h * 0.48, h * 0.65);
-  bg.addColorStop(0, '#184b36');
-  bg.addColorStop(0.52, '#103526');
-  bg.addColorStop(0.88, '#0c231a');
-  bg.addColorStop(1, '#1a0e0a');
+  // Rich varnished evergreen & deep mahogany radial base
+  const bg = ctx.createRadialGradient(w * 0.45, h * 0.44, 60, w * 0.48, h * 0.48, h * 0.66);
+  bg.addColorStop(0, '#195039');
+  bg.addColorStop(0.50, '#103627');
+  bg.addColorStop(0.86, '#0b2219');
+  bg.addColorStop(1, '#190d09');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle vertical lacquered wood grain underneath paint
-  for (let i = 0; i < 360; i++) {
+  // Fine vertical lacquered wood grain under enamel paint
+  for (let i = 0; i < 420; i++) {
     const x = rng() * w;
-    ctx.fillStyle = rng() > 0.5 ? 'rgba(255, 224, 166, 0.025)' : 'rgba(0, 0, 0, 0.06)';
+    ctx.fillStyle = rng() > 0.5 ? 'rgba(255, 224, 166, 0.026)' : 'rgba(0, 0, 0, 0.065)';
     ctx.fillRect(x, 0, 1 + rng() * 3, h);
   }
 
-  // Right Shooter Lane warm walnut channel strip (x from ~880 to 1024)
+  // Subtle decorative Victorian quilted diamond lattice in center wood
+  ctx.strokeStyle = 'rgba(235, 198, 118, 0.055)';
+  ctx.lineWidth = 2;
+  for (let y = 160; y < 1420; y += 64) {
+    for (let x = 60; x < 840; x += 64) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - 28);
+      ctx.lineTo(x + 28, y);
+      ctx.lineTo(x, y + 28);
+      ctx.lineTo(x - 28, y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+
+  // Right Shooter Lane rich walnut channel
   const laneGrad = ctx.createLinearGradient(882, 0, 1024, 0);
   laneGrad.addColorStop(0, '#2a140c');
-  laneGrad.addColorStop(0.5, '#422013');
+  laneGrad.addColorStop(0.5, '#462214');
   laneGrad.addColorStop(1, '#22100a');
   ctx.fillStyle = laneGrad;
   ctx.fillRect(884, 340, 140, h - 340);
 
-  // Gold filigree outer double pinstripe framing main playfield
-  ctx.strokeStyle = '#d9b058';
+  // Gold filigree double pinstripe framing main playfield
+  ctx.strokeStyle = '#dfb55c';
   ctx.lineWidth = 6;
   ctx.strokeRect(28, 28, 840, h - 56);
-  ctx.strokeStyle = 'rgba(243, 211, 134, 0.45)';
+  ctx.strokeStyle = 'rgba(243, 211, 134, 0.48)';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(42, 42, 812, h - 84);
 
-  // Vintage Crimson & Gold Snowglobe Halo Ring around Upper-Center Bumper
+  // Top Center "J - O - Y" Rollover Star Lane Backing Banner
   const cx = 446;
-  const cy = 480;
-  const haloG = ctx.createRadialGradient(cx, cy, 40, cx, cy, 220);
-  haloG.addColorStop(0, 'rgba(232, 184, 84, 0.28)');
+  ctx.save();
+  ctx.fillStyle = 'rgba(42, 12, 16, 0.78)';
+  ctx.strokeStyle = '#e5be64';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(cx - 148, 224, 296, 54, 26);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#f8df9c';
+  ctx.font = 'bold 28px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('J        O        Y', cx, 252);
+  ctx.restore();
+
+  // Snowglobe Bumper Vintage Halo Ring (Upper Center)
+  const cy = 515;
+  const haloG = ctx.createRadialGradient(cx, cy, 42, cx, cy, 200);
+  haloG.addColorStop(0, 'rgba(232, 184, 84, 0.24)');
   haloG.addColorStop(0.65, 'rgba(154, 24, 38, 0.24)');
   haloG.addColorStop(1, 'rgba(154, 24, 38, 0)');
   ctx.fillStyle = haloG;
   ctx.beginPath();
-  ctx.arc(cx, cy, 220, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 200, 0, Math.PI * 2);
   ctx.fill();
 
-  // Ornate Vintage Snowflake Compass Medallion in Center Playfield
-  const medY = 890;
+  // Ornate Center Snowflake & Jackpot Medallion
+  const medY = 910;
   ctx.save();
   ctx.translate(cx, medY);
 
-  // Deep crimson medallion disc with gold notched rim
-  ctx.fillStyle = '#6f1421';
+  ctx.fillStyle = '#6c1320';
   ctx.beginPath();
-  ctx.arc(0, 0, 152, 0, Math.PI * 2);
+  ctx.arc(0, 0, 156, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#e5bc62';
+  ctx.strokeStyle = '#e7be62';
   ctx.lineWidth = 7;
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(248, 224, 158, 0.55)';
+  // Ornate dotted brass stud ring
+  ctx.fillStyle = '#f5d888';
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * 144, Math.sin(a) * 144, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.strokeStyle = 'rgba(248, 224, 158, 0.52)';
   ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.arc(0, 0, 136, 0, Math.PI * 2);
+  ctx.arc(0, 0, 132, 0, Math.PI * 2);
   ctx.stroke();
 
   // 8-point gilded snowflake star inside medallion
@@ -101,23 +140,23 @@ function createPlayfieldTexture() {
     ctx.stroke();
   }
 
-  // Vintage deep-burgundy & antique-gold ribbon banner across medallion (crisp, zero white blow-out!)
-  ctx.fillStyle = '#4a0d17';
+  // Deep burgundy & antique-gold center banner (zero white blow-out!)
+  ctx.fillStyle = '#470c16';
   ctx.strokeStyle = '#e5bc62';
   ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.roundRect(-164, -34, 328, 68, 12);
+  ctx.roundRect(-166, -34, 332, 68, 12);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#f5d47a';
+  ctx.fillStyle = '#f6d67e';
   ctx.font = 'bold 36px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('NOEL PINBALL', 0, 2);
   ctx.restore();
 
-  // Decorative directional golden guide chevrons pointing to features!
+  // Directional golden guide chevrons pointing to every feature!
   const drawChevronPath = (x1, y1, x2, y2, color, count = 3) => {
     const dx = x2 - x1;
     const dy = y2 - y1;
@@ -144,69 +183,42 @@ function createPlayfieldTexture() {
     }
   };
 
-  // Left Spinner lane guide chevrons
-  drawChevronPath(188, 920, 146, 615, '#c82032', 3);
-  // Right Gingerbread & Chimney guide chevrons
-  drawChevronPath(695, 920, 742, 600, '#e39a28', 3);
-  // Top Chimney target chevron
-  drawChevronPath(575, 420, 730, 225, '#e85a24', 2);
+  drawChevronPath(178, 975, 138, 695, '#c82032', 3);
+  drawChevronPath(712, 975, 748, 695, '#e39a28', 3);
+  drawChevronPath(575, 455, 712, 295, '#e85a24', 2);
 
-  // Vintage Ribbon Labels painted cleanly on the wooden board
-  const drawLabel = (text, x, y, rot = 0, col = '#f4d996') => {
+  // Vintage Plaques painted cleanly clear of all 3D bumpers
+  const drawLabel = (text, x, y, rot = 0, col = '#f6da94') => {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
-    ctx.fillStyle = 'rgba(20, 9, 7, 0.72)';
-    ctx.strokeStyle = '#d8ae56';
+    ctx.fillStyle = 'rgba(20, 9, 7, 0.78)';
+    ctx.strokeStyle = '#dfb55c';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.roundRect(-94, -18, 188, 36, 8);
+    ctx.roundRect(-96, -18, 192, 36, 8);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = col;
-    ctx.font = 'bold 18px Georgia, serif';
+    ctx.font = 'bold 17.5px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, 0, 1);
     ctx.restore();
   };
 
-  drawLabel('CANDY SPINNER', 162, 855, -0.10);
-  drawLabel('COOKIE BANK', 722, 855, 0.10);
-  drawLabel('CHIMNEY VAULT', 648, 405, 0.20, '#ffd27a');
-  drawLabel('SNOWGLOBE 2X', cx, 696, 0, '#ffe8a8');
+  drawLabel('CANDY PINWHEEL', 156, 882, -0.08);
+  drawLabel('COOKIE BANK', 724, 882, 0.08);
+  drawLabel('CHIMNEY VAULT', 642, 424, 0.18, '#ffd27a');
+  drawLabel('SNOWGLOBE 2X', cx, 718, 0, '#ffe8a8');
 
   // Bottom Flipper Apron Zone & Vintage "MERRY BONUS" Crest
   const apronG = ctx.createLinearGradient(0, 1340, 0, h);
   apronG.addColorStop(0, 'rgba(64, 12, 20, 0.0)');
-  apronG.addColorStop(0.28, 'rgba(64, 12, 20, 0.85)');
+  apronG.addColorStop(0.28, 'rgba(64, 12, 20, 0.88)');
   apronG.addColorStop(1, '#2a0b10');
   ctx.fillStyle = apronG;
   ctx.fillRect(0, 1340, 880, 260);
-
-  // Holly leaf flourishes around bottom corners
-  const drawHolly = (hx, hy) => {
-    ctx.save();
-    ctx.translate(hx, hy);
-    ctx.fillStyle = '#1b6e44';
-    for (let a = -0.7; a <= 0.7; a += 0.7) {
-      ctx.save();
-      ctx.rotate(a);
-      ctx.beginPath();
-      ctx.ellipse(0, -28, 14, 30, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.fillStyle = '#d41b2c';
-    [[-10, 4], [10, 4], [0, -8]].forEach(([bx, by]) => {
-      ctx.beginPath();
-      ctx.arc(bx, by, 9, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.restore();
-  };
-  drawHolly(116, 1365);
-  drawHolly(772, 1365);
 
   // Subtle gold shooting guide arrows inside plunger lane
   drawChevronPath(954, 1240, 954, 620, '#d8a846', 4);
@@ -228,7 +240,7 @@ function createMahoganyTextures() {
 
   const g = ctx.createLinearGradient(0, 0, size, 0);
   g.addColorStop(0, '#36160d');
-  g.addColorStop(0.45, '#532415');
+  g.addColorStop(0.45, '#572616');
   g.addColorStop(0.8, '#411b10');
   g.addColorStop(1, '#2b110a');
   ctx.fillStyle = g;
@@ -237,11 +249,11 @@ function createMahoganyTextures() {
   bctx.fillStyle = '#808080';
   bctx.fillRect(0, 0, size, size);
 
-  for (let i = 0; i < 380; i++) {
+  for (let i = 0; i < 400; i++) {
     const y = rng() * size;
     const lw = 1 + rng() * 3.2;
     const light = rng() > 0.45;
-    ctx.strokeStyle = light ? 'rgba(136, 72, 38, 0.25)' : 'rgba(18, 6, 3, 0.34)';
+    ctx.strokeStyle = light ? 'rgba(142, 76, 40, 0.25)' : 'rgba(18, 6, 3, 0.34)';
     ctx.lineWidth = lw;
     ctx.beginPath();
     ctx.moveTo(0, y);
@@ -272,13 +284,13 @@ function createBrushedBrassTexture() {
   const ctx = c.getContext('2d');
   const rng = createRng(6212);
   const g = ctx.createLinearGradient(0, 0, 256, 256);
-  g.addColorStop(0, '#f3d37e');
-  g.addColorStop(0.5, '#c69338');
-  g.addColorStop(1, '#f6db90');
+  g.addColorStop(0, '#f5d682');
+  g.addColorStop(0.5, '#c89438');
+  g.addColorStop(1, '#f8de94');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
   for (let y = 0; y < 256; y += 2) {
-    ctx.fillStyle = rng() > 0.5 ? 'rgba(255,250,224,0.11)' : 'rgba(68,42,10,0.11)';
+    ctx.fillStyle = rng() > 0.5 ? 'rgba(255,250,224,0.12)' : 'rgba(68,42,10,0.12)';
     ctx.fillRect(0, y, 256, 1.4);
   }
   const tex = new THREE.CanvasTexture(c);
@@ -316,8 +328,8 @@ function createStoneBrickTexture() {
   for (let r = 0; r < 6; r++) {
     const off = (r % 2) * 32;
     for (let col = -1; col <= 4; col++) {
-      const sh = 64 + Math.floor(rng() * 34);
-      ctx.fillStyle = `rgb(${sh + 32}, ${sh + 6}, ${sh - 4})`;
+      const sh = 66 + Math.floor(rng() * 34);
+      ctx.fillStyle = `rgb(${sh + 34}, ${sh + 7}, ${sh - 4})`;
       ctx.fillRect(col * 64 + off + 3, r * 42 + 3, 58, 36);
     }
   }
@@ -341,6 +353,30 @@ function createGiftWrapTexture() {
   for (let i = 10; i < 256; i += 64) {
     ctx.fillRect(i, 0, 4, 256);
     ctx.fillRect(0, i, 256, 4);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createJackpotWrapTexture() {
+  const c = makeCanvas(256, 256);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#681020';
+  ctx.fillRect(0, 0, 256, 256);
+  ctx.strokeStyle = '#f5d278';
+  ctx.lineWidth = 4;
+  for (let y = 32; y < 256; y += 64) {
+    for (let x = 32; x < 256; x += 64) {
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#f0c45c';
+      ctx.beginPath();
+      ctx.moveTo(x, y - 12); ctx.lineTo(x + 12, y); ctx.lineTo(x, y + 12); ctx.lineTo(x - 12, y);
+      ctx.closePath(); ctx.fill();
+    }
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -374,7 +410,116 @@ function createStarSparkTexture() {
   return tex;
 }
 
-// Warm Victorian Toyshop Chandelier + Hearth PMREM Environment
+// Illuminated Vintage Christmas Backbox Marquee Translite Artwork
+function createMarqueeTexture() {
+  const w = 1024;
+  const h = 384;
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d');
+  const rng = createRng(1226);
+
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#121c34');
+  sky.addColorStop(0.55, '#2b2438');
+  sky.addColorStop(1, '#5e251b');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  // Twinkling winter stars + subtle crescent moon
+  for (let i = 0; i < 72; i++) {
+    const sx = rng() * w;
+    const sy = rng() * h * 0.62;
+    const sr = 1.2 + rng() * 2.6;
+    ctx.fillStyle = `rgba(255, 240, 195, ${0.45 + rng() * 0.55})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#ffebb5';
+  ctx.beginPath();
+  ctx.arc(135, 92, 32, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#182138';
+  ctx.beginPath();
+  ctx.arc(149, 86, 28, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Rolling snowy alpine forest silhouettes along bottom edge
+  ctx.fillStyle = '#193d2b';
+  for (let i = 0; i < 24; i++) {
+    const tx = i * 46 + (rng() - 0.5) * 18;
+    const th = 58 + rng() * 52;
+    ctx.beginPath();
+    ctx.moveTo(tx, h - 22 - th);
+    ctx.lineTo(tx - 24, h - 22);
+    ctx.lineTo(tx + 24, h - 22);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.fillStyle = '#cad4e2';
+  ctx.beginPath();
+  ctx.moveTo(0, h);
+  ctx.quadraticCurveTo(w * 0.25, h - 54, w * 0.52, h - 30);
+  ctx.quadraticCurveTo(w * 0.78, h - 6, w, h - 46);
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  ctx.fill();
+
+  // Ornate gilded double border
+  ctx.strokeStyle = '#e8c064';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(16, 16, w - 32, h - 32);
+  ctx.strokeStyle = '#9e1928';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(28, 28, w - 56, h - 56);
+
+  const mg = ctx.createRadialGradient(w * 0.5, h * 0.46, 20, w * 0.5, h * 0.46, 360);
+  mg.addColorStop(0, 'rgba(255, 212, 112, 0.36)');
+  mg.addColorStop(1, 'rgba(255, 180, 70, 0)');
+  ctx.fillStyle = mg;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = '#fff0be';
+  ctx.strokeStyle = '#6e111b';
+  ctx.lineWidth = 12;
+  ctx.font = 'bold 94px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.strokeText('NOEL PINBALL', w * 0.5, h * 0.44);
+  ctx.fillText('NOEL PINBALL', w * 0.5, h * 0.44);
+
+  ctx.fillStyle = '#f5d27b';
+  ctx.font = 'bold 26px Georgia, serif';
+  ctx.fillText('★  CHRISTMAS DAY TOYBOX ARCADE  ★', w * 0.5, h * 0.72);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+// Cozy Toyshop Dark Parquet Backdrop surrounding cabinet
+function createParquetTexture() {
+  const size = 256;
+  const c = makeCanvas(size, size);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#1b0f0b';
+  ctx.fillRect(0, 0, size, size);
+  const step = 32;
+  for (let y = 0; y < size; y += step) {
+    for (let x = 0; x < size; x += step) {
+      const even = ((x / step) + (y / step)) % 2 === 0;
+      ctx.fillStyle = even ? '#24140e' : '#1d100b';
+      ctx.fillRect(x + 1, y + 1, step - 2, step - 2);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 10);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function createToyshopEnvMap(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const s = new THREE.Scene();
@@ -409,98 +554,17 @@ function createToyshopEnvMap(renderer) {
   return rt.texture;
 }
 
-// 7. Illuminated Vintage Christmas Backbox Marquee Translite Artwork!
-function createMarqueeTexture() {
-  const w = 1024;
-  const h = 384;
-  const c = makeCanvas(w, h);
-  const ctx = c.getContext('2d');
-  const rng = createRng(1226);
-
-  // Midnight winter sky gradient glowing warm gold near horizon
-  const sky = ctx.createLinearGradient(0, 0, 0, h);
-  sky.addColorStop(0, '#131d36');
-  sky.addColorStop(0.55, '#2b2438');
-  sky.addColorStop(1, '#5c241b');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, w, h);
-
-  // Twinkling winter stars in upper night sky
-  for (let i = 0; i < 65; i++) {
-    const sx = rng() * w;
-    const sy = rng() * h * 0.62;
-    const sr = 1.2 + rng() * 2.6;
-    ctx.fillStyle = `rgba(255, 240, 195, ${0.45 + rng() * 0.55})`;
-    ctx.beginPath();
-    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Rolling snowy alpine hills & cozy pine silhouettes along bottom edge
-  ctx.fillStyle = '#1b3d2b';
-  for (let i = 0; i < 24; i++) {
-    const tx = i * 46 + (rng() - 0.5) * 18;
-    const th = 58 + rng() * 52;
-    ctx.beginPath();
-    ctx.moveTo(tx, h - 22 - th);
-    ctx.lineTo(tx - 24, h - 22);
-    ctx.lineTo(tx + 24, h - 22);
-    ctx.closePath();
-    ctx.fill();
-  }
-  ctx.fillStyle = '#cfd8e4';
-  ctx.beginPath();
-  ctx.moveTo(0, h);
-  ctx.quadraticCurveTo(w * 0.25, h - 54, w * 0.52, h - 30);
-  ctx.quadraticCurveTo(w * 0.78, h - 6, w, h - 46);
-  ctx.lineTo(w, h);
-  ctx.closePath();
-  ctx.fill();
-
-  // Ornate gilded double border
-  ctx.strokeStyle = '#e8c064';
-  ctx.lineWidth = 10;
-  ctx.strokeRect(16, 16, w - 32, h - 32);
-  ctx.strokeStyle = '#9e1928';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(28, 28, w - 56, h - 56);
-
-  // Glowing golden halo behind marquee title
-  const mg = ctx.createRadialGradient(w * 0.5, h * 0.46, 20, w * 0.5, h * 0.46, 360);
-  mg.addColorStop(0, 'rgba(255, 212, 112, 0.36)');
-  mg.addColorStop(1, 'rgba(255, 180, 70, 0)');
-  ctx.fillStyle = mg;
-  ctx.fillRect(0, 0, w, h);
-
-  // Classic Vintage Serif Marquee Title
-  ctx.fillStyle = '#fff0be';
-  ctx.strokeStyle = '#6e111b';
-  ctx.lineWidth = 12;
-  ctx.font = 'bold 94px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.strokeText('NOEL PINBALL', w * 0.5, h * 0.44);
-  ctx.fillText('NOEL PINBALL', w * 0.5, h * 0.44);
-
-  ctx.fillStyle = '#f5d27b';
-  ctx.font = 'bold 26px Georgia, serif';
-  ctx.fillText('★  CHRISTMAS DAY TOYBOX ARCADE  ★', w * 0.5, h * 0.72);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
-
 export function createPinballTextures(renderer) {
   return {
     playfield: createPlayfieldTexture(),
     marquee: createMarqueeTexture(),
+    parquet: createParquetTexture(),
     mahogany: createMahoganyTextures(),
     brass: createBrushedBrassTexture(),
     candyCane: createCandyCaneTexture(),
     stone: createStoneBrickTexture(),
     giftWrap: createGiftWrapTexture(),
+    jackpotWrap: createJackpotWrapTexture(),
     starSpark: createStarSparkTexture(),
     envMap: createToyshopEnvMap(renderer),
   };
