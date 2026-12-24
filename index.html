@@ -10,6 +10,7 @@
 <body class="state-ready">
   <div id="portrait-stage">
     <canvas id="game-canvas" aria-label="Noel Pinball 3D Christmas Table"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
     <!-- Compact Top Arcade Scoreboard -->
     <header id="hud-top">
@@ -21,11 +22,12 @@
         <div class="hud-subrow">
           <span id="hud-tree" class="hud-chip">TREE 0/10</span>
           <span id="hud-mult" class="hud-chip mult-chip">1X</span>
+          <span id="hud-combo" class="hud-chip combo-chip hidden">x0</span>
         </div>
       </div>
 
       <div id="hud-timer" class="timer-pill">
-        <span id="timer-val">45s</span>
+        <span id="timer-val">50s</span>
         <div class="timer-track"><div id="timer-bar"></div></div>
       </div>
 
@@ -43,19 +45,20 @@
       </button>
     </header>
 
-    <!-- Active Festive Powerup Status Pill (Only visible when Snowball / Guard / Fever active!) -->
+    <!-- Active Festive Powerup Status Strip -->
     <div id="powerup-strip" class="hidden" aria-live="polite"></div>
 
-    <!-- Floating Event Callout Layer -->
+    <!-- Center Major Event Banner Toast -->
     <div id="toast-layer" aria-hidden="true"></div>
 
     <!-- Quick Tactile Plunger Launch Button (Only visible when ball waits in shooter lane) -->
     <button id="btn-launch" type="button" class="launch-btn hidden">▲ LAUNCH BALL</button>
 
-    <!-- Subtle Bottom Flipper Touch Zones Hint (Strictly direct left/right pinball flippers) -->
-    <div id="flipper-hints" class="hidden" aria-hidden="true">
-      <div id="hint-left" class="flip-pill">◀ LEFT FLIPPER</div>
-      <div id="hint-right" class="flip-pill">RIGHT FLIPPER ▶</div>
+    <!-- Bottom Direct Flipper Indicators + Optional Table Nudge Pill -->
+    <div id="flipper-hints" class="hidden">
+      <div id="hint-left" class="flip-pill">◀ LEFT FLIP</div>
+      <button id="btn-nudge" type="button" class="nudge-btn" aria-label="Nudge Table">⚡ NUDGE</button>
+      <div id="hint-right" class="flip-pill">RIGHT FLIP ▶</div>
     </div>
 
     <!-- Minimal Open-and-Play Ready Overlay -->
@@ -63,7 +66,7 @@
       <div class="ready-card">
         <div class="ready-kicker">VICTORIAN CHRISTMAS ARCADE</div>
         <h1 class="ready-title">NOEL PINBALL</h1>
-        <p class="ready-sub">Tap left &amp; right sides to flip! Smash mystery gift crates, drop gingerbread cookies, hit the chimney &amp; light the 3D tree!</p>
+        <p class="ready-sub">Tap left &amp; right sides to flip! Light J-O-Y lanes, smash mystery gifts, crack the Jackpot Present &amp; ignite 4-ball Tree Fever!</p>
         <button id="btn-start" type="button" class="cta-btn">LAUNCH BALL</button>
       </div>
     </section>
@@ -83,7 +86,7 @@
           <div class="stat-box"><span class="stat-k">SCORE</span><span id="stat-score" class="stat-v">0</span></div>
           <div class="stat-box"><span class="stat-k">TREE</span><span id="stat-tree" class="stat-v">0/10</span></div>
           <div class="stat-box"><span class="stat-k">GIFTS</span><span id="stat-gifts" class="stat-v">0</span></div>
-          <div class="stat-box"><span class="stat-k">MAX MULT</span><span id="stat-mult" class="stat-v">1X</span></div>
+          <div class="stat-box"><span class="stat-k">JACKPOTS</span><span id="stat-jackpots" class="stat-v">0</span></div>
         </div>
         <button id="btn-replay" type="button" class="cta-btn">PLAY AGAIN</button>
       </div>
