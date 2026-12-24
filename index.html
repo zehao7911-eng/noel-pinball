@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140c0a" />
+  <title>NOEL PINBALL — 3D Mechanical Christmas Pinball</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="state-ready">
+  <div id="portrait-stage">
+    <canvas id="game-canvas" aria-label="Noel Pinball 3D Christmas Table"></canvas>
+
+    <!-- Compact Top Arcade Scoreboard -->
+    <header id="hud-top">
+      <div id="hud-left">
+        <div class="hud-pill">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-val">0</span>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-tree" class="hud-chip">TREE 0/10</span>
+          <span id="hud-mult" class="hud-chip mult-chip">1X</span>
+        </div>
+      </div>
+
+      <div id="hud-timer" class="timer-pill">
+        <span id="timer-val">45s</span>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+      </div>
+
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Active Festive Powerup Status Pill (Only visible when Snowball / Guard / Fever active!) -->
+    <div id="powerup-strip" class="hidden" aria-live="polite"></div>
+
+    <!-- Floating Event Callout Layer -->
+    <div id="toast-layer" aria-hidden="true"></div>
+
+    <!-- Quick Tactile Plunger Launch Button (Only visible when ball waits in shooter lane) -->
+    <button id="btn-launch" type="button" class="launch-btn hidden">▲ LAUNCH BALL</button>
+
+    <!-- Subtle Bottom Flipper Touch Zones Hint (Strictly direct left/right pinball flippers) -->
+    <div id="flipper-hints" class="hidden" aria-hidden="true">
+      <div id="hint-left" class="flip-pill">◀ LEFT FLIPPER</div>
+      <div id="hint-right" class="flip-pill">RIGHT FLIPPER ▶</div>
+    </div>
+
+    <!-- Minimal Open-and-Play Ready Overlay -->
+    <section id="ready-panel">
+      <div class="ready-card">
+        <div class="ready-kicker">VICTORIAN CHRISTMAS ARCADE</div>
+        <h1 class="ready-title">NOEL PINBALL</h1>
+        <p class="ready-sub">Tap left &amp; right sides to flip! Smash mystery gift crates, drop gingerbread cookies, hit the chimney &amp; light the 3D tree!</p>
+        <button id="btn-start" type="button" class="cta-btn">LAUNCH BALL</button>
+      </div>
+    </section>
+
+    <!-- Compact Bottom Ending Reveal Card -->
+    <section id="reveal-panel" class="hidden">
+      <div class="reveal-card">
+        <div class="reveal-header">
+          <div>
+            <div id="reveal-kicker" class="reveal-kicker">CHRISTMAS DAY HIGH SCORE</div>
+            <h2 id="reveal-headline" class="reveal-headline">NOEL CHAMPION!</h2>
+          </div>
+          <div id="reveal-rank" class="rank-badge">S</div>
+        </div>
+        <p id="reveal-quip" class="reveal-quip">Every sleigh bell and fairy light is blazing bright!</p>
+        <div class="reveal-stats">
+          <div class="stat-box"><span class="stat-k">SCORE</span><span id="stat-score" class="stat-v">0</span></div>
+          <div class="stat-box"><span class="stat-k">TREE</span><span id="stat-tree" class="stat-v">0/10</span></div>
+          <div class="stat-box"><span class="stat-k">GIFTS</span><span id="stat-gifts" class="stat-v">0</span></div>
+          <div class="stat-box"><span class="stat-k">MAX MULT</span><span id="stat-mult" class="stat-v">1X</span></div>
+        </div>
+        <button id="btn-replay" type="button" class="cta-btn">PLAY AGAIN</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
